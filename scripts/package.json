@@ -1,0 +1,21 @@
+{
+  "name": "hha-knowledge-scripts",
+  "version": "0.3.2",
+  "private": true,
+  "description": "Linter / ingest / learn scripts for hha-knowledge wiki. Independent of ha-ai-designer (own deps).",
+  "type": "module",
+  "scripts": {
+    "lint": "tsx lint.ts",
+    "ingest": "tsx ingest.ts",
+    "learn": "tsx learn.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

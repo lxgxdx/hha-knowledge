@@ -1,0 +1,52 @@
+# hha-knowledge Linter rules (v0.3.2.1)
+#
+# Deterministic rules — scripts/lint.ts reads this file. No LLM calls.
+# Linter output is a list of { level: PASS | WARN | FAIL, file, rule, msg }.
+#
+# Editing this file requires a corresponding AGENTS.md update. See
+# wiki/AGENTS.md "Linter 规则文件" section for the schema spec.
+
+# ---- Hard limits (FAIL on violation) ----
+
+max_lines_per_article: 800       # a single article must not exceed this; split instead
+max_line_length: 200             # any line longer than this gets a WARN (not FAIL — tables can run long)
+mtime_fail_threshold_days: 730   # > 2 years stale → FAIL
+require_sources_header: true     # first non-blank line must be "> Sources: ..."
+require_raw_link: true           # at least one "raw/<topic>/<file>" link in the article body
+require_see_also: true           # article must end with a "## See Also" section listing >= 1 other wiki article
+require_index_entry: true        # article must be listed in wiki/index.md's table
+
+# ---- Soft limits (WARN on violation) ----
+
+mtime_warn_threshold_days: 365   # > 1 year stale → WARN
+warn_on_unreferenced_raw: true   # WARN if raw/<topic>/<file>.md exists but no wiki article links to it
+warn_on_short_article: 20        # WARN if article has < 20 non-blank lines (likely stub)
+
+# ---- Conflict / fact discipline ----
+
+# Multi-source conflict marker. When raw docs disagree, BOTH sides must
+# be preserved with a "⚠" annotation citing each source. The Linter
+# detects heuristic: lines starting with "⚠" inside `> Sources:` block
+# are conflict markers. Articles that contain language like "but HA 2025
+# docs say X" without a "⚠" annotation FAIL the conflict_marker rule.
+enforce_conflict_marker: true
+conflict_marker_glyph: "⚠"
+
+# ---- Index hygiene ----
+
+# wiki/index.md must list every article. If a new article is added
+# without an index entry, lint FAILs. If an index entry points to a
+# non-existent file, lint FAILs.
+strict_index_consistency: true
+
+# ---- Skipping rules ----
+
+# Some articles are exempt (e.g. AGENTS.md, log.md, index.md itself,
+# top-level README). Wildcards: fnmatch patterns.
+exempt_paths:
+  - "wiki/AGENTS.md"
+  - "wiki/index.md"
+  - "wiki/log.md"
+  - "README.md"
+  - ".linter/quality.md"
+  - "AGENTS.md"

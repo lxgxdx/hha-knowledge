@@ -1,0 +1,31 @@
+# hha-knowledge .gitignore (v0.3.2.1)
+#
+# Most of this directory IS supposed to be versioned. The exceptions:
+#   - .pending/         LLM-rewritten candidates, awaiting human review
+#   - .feedback/        user feedback JSONL (privacy: contains user briefs)
+#   - scripts/node_modules/  if you add a local scripts/package.json
+#   - scripts/dist/     tsc output, if any
+#   - _repos/           sparse-checkout of HA frontend / HACS repos (sourced
+#                       once, not authoritative — bump the README's
+#                       Sources line if you want a refresh)
+#   - __ha-knowledge-scripts__/  one-off ad-hoc JS tools kept outside
+#                       the wiki; not part of the published surface
+#   - .DS_Store / Thumbs.db / *.swp  editor cruft
+#   - .env*             any per-developer secrets
+#   - *.log             runtime logs (lint/learn runs)
+#   - .idea/ .vscode/   IDE state
+
+.pending/
+.feedback/
+_repos/
+__ha-knowledge-scripts__/
+scripts/node_modules/
+scripts/dist/
+.DS_Store
+Thumbs.db
+*.swp
+.env
+.env.*
+*.log
+.idea/
+.vscode/
